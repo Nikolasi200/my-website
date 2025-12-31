@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Nikolasi's Webpage 🖥️🕸️</title>
+        <link rel="icon" type="image/png" href="favicon.png">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <style>
+            :root {
+                --bg:#0f1724; /* dark navy */
+                --card:#0b1220;
+                --muted:#9aa4b2;
+                --accent:#06b6d4; /* teal */
+                --glass: rgba(255,255,255,0.04);
+                --radius:14px;
+                color-scheme: dark;
+            }
+            * {
+                box-sizing:border-box
+            } 
+            html,body {
+                height:100%;
+                margin:0;
+                font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial;
+                font-size:16px;
+                line-height:1.45;
+                background:linear-gradient(180deg,var(--bg),#071026);
+                color:#e6eef6;
+            }
+            .container {
+                max-width:1100px;
+                margin:36px auto;
+                padding:28px
+            }
+            header {
+                display:flex;
+                align-items:center;
+                justify-content:space-between;
+                gap:16px
+            }
+            .brand {
+                display:flex;
+                gap:14px;
+                align-items:center
+            }
+            .logo {
+                width:56px;
+                height:56px;
+                border-radius:12px;
+                background:linear-gradient(135deg,var(--accent),#7c3aed);
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                font-weight:700;
+                color:#021023
+            }
+            h1 {
+                font-size:20px;
+                margin:0;
+            }
+            p.lead {
+                margin:6px 0 0;
+                color:var(--muted)
+            }
+            nav {
+                display:flex;
+                gap:10px;
+            }
+            .btn {
+                padding:8px 12px;
+                border-radius:10px;
+                background:var(--glass);
+                border:1px solid rgba(255,255,255,0.03);
+                cursor:pointer;
+            }
+            .btn.primary {
+                background:linear-gradient(90deg,var(--accent),#7c3aed);
+                color:#021023;
+                font-weight:600;
+                border:none;
+            }
+            main {
+                margin-top:22px;
+                display:grid;
+                grid-template-columns:1fr 360px;
+                gap:22px
+            }
+             /* Left column */
+              .card {
+                background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;
+                border-radius:var(--radius);
+                box-shadow:0 6px 20px rgba(2,6,23,0.6);
+                border:1px solid rgba(255,255,255,0.03)
+            }
+            .section-title {
+                display:flex;
+                align-items:center;
+                gap:12px;
+                margin-bottom:12px
+            }
+            .section-title h2 {
+                margin:0;
+                font-size:18px
+            }
+            .muted {
+                color:var(--muted);
+                font-size:14px
+            }
+             /* Services list */
+            .services {
+                display:grid;
+                gap:12px;
+            }
+            .service { display:flex;gap:12px;align-items:flex-start; }
+            .service .icon{min-width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:center}
+            .service h3{margin:0;font-size:15px}
+            .service p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+            /* Skills */
+            .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+            .skill-pill{background:#051828;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:space-between;gap:8px}
+            .skill-name{font-weight:600}
+            .skill-level{font-size:13px;color:var(--muted)}
+
+            /* About */
+            .about p{color:var(--muted);margin:0 0 10px}
+            .read-more{color:var(--accent);background:none;border:0;padding:0;cursor:pointer;font-weight:600}
+
+            /* Right column */
+            aside .contact{display:flex;flex-direction:column;gap:10px}
+            .contact .field{display:flex;flex-direction:column}
+            .small{font-size:13px;color:var(--muted)}
+
+            footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px}
+
+            /* Responsive */
+            @media (max-width:900px){main{grid-template-columns:1fr;}
+            .logo{width:48px;height:48px}
+            }
+
+            /* subtle micro interactions */
+            .service:hover{transform:translateY(-4px);transition:transform .18s}
+            .btn:active{transform:translateY(1px)}
+
+            .profile-pic {
+                width: 200px;
+                height: 200px;border-radius: 50%;
+                object-fit: fill;
+                border: 3px solid #fff;
+                box-shadow: 0 0 10 rgba(0, ogreen, 0blue, alp0.2ha);
+            }
+            /*.nevas {
+               background-color: #222; 
+            } */
+            .media {
+                
+                color: white;
+            }
+            @media (max-width: 600px) {
+                .copyright-footer {
+                    font-size: 0.95rem;
+                    padding: 0.75rem 0;
+            }
+            }
+            .coding-pic {
+                border-radius: 10px;
+                width: 300px;
+                height: 370px;
+                object-fit:fill;
+                border: none;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+                float: none;
+                content-visibility:visible;
+            }
+            .paragraph {
+                color:#ffffff;
+                font-size: 13px;
+                font-weight:normal;
+                padding: 10px 20px;
+                border-radius: 5px;
+                font-family: Arial,sans-serif;
+                display: inline-block;
+            }
+            a {
+                text-decoration-line: none;
+                color: white;
+                padding: 0px 10px;
+                font-size: 1rem;
+                font-family: 'Segoe UI', 'Arial', sans-serif;
+                letter-spacing: 0.03em;
+                margin: 0 2px;
+            }
+            .me {
+                font-size: 38px;
+                font-weight: bold;
+                margin: 0;
+                padding: 10px 20px;
+                font-family: 'Segoe UI', 'Arial', sans-serif;
+                color: #ffffff;
+                border-radius: none;
+                border-radius: 5px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <div class="brand">
+                    <div class="logo">PN</div>
+                    <div>
+                        <h1>niklaxjob</h1>
+                        <h1>Professional Programmer & Network Administrator</h1>
+                        <p class="lead">Reliable software and secure networks</p>
+                    </div>
+                </div>
+                <nav>
+                    <button class="btn" onclick="scrollToSection('services')">Services</button>
+                    <button class="btn" onclick="scrollToSection('skills')">Skills</button>
+                    <button class="btn" onclick="scrollToSection('about')">About</button>
+                    <button class="btn" onclick="scrollToSection('photos')">Photos</button>
+                    <button class="btn primary" onclick="contactMe()">Contact</button>
+                </nav>
+            </header>
+
+            
+                <table cellspacing="40" class="nevas" style="width: 100%; border: 1px solid none; border-collapse: collapse;">
+                    <tr>
+                        <td style="border: 1px solid none;">
+                            <h1 class="me">Nikolasi Ayubu</h1>
+                        <div class="paragraph">
+                            <p>Hey, I'm Engineer Nikolasi, professional Computer Programmer and Network administrator.</p>
+                            <p>I real like Programming 💻</p>
+                        </div>
+                        <footer style="text-align:center; padding: 20px;" class="media">
+                            <a href="https://web.facebook.com/nikolasi.sanga.33" target="_blank" style="margin: 0 5px; color: #4267B2;">
+                            <i class="fab fa-facebook fa-2x"></i>
+                            </a>
+                            <a href="https://www.instagram.com/niklaxjob/#" target="_blank" style="margin: 0 5px; color: #E1306C;">
+                            <i class="fab fa-instagram fa-2x"></i>
+                            </a>
+                            <a href="https://wa.me/255658973425" target="_blank" style="margin: 0 5px; color: #25D366;">
+                            <i class="fab fa-whatsapp fa-2x"></i>
+                            </a>
+                        </footer>
+                        </td>
+                        <td style="border: 1px solid none;"><img src="image.png" style="float:none;" alt="Coding Image" class="coding-pic"></td>
+                    </tr>
+                </table>
+            <main>
+                <div>
+                    <!-- Services -->
+                    <section id="services" class="card">
+                        <div class="section-title">
+                            <h2>Services Provided</h2>
+                            <div class="muted">What I deliver</div>
+                        </div>
+                            <div class="services">
+                                <div class="service">
+                                    <div class="icon">&lt;/&gt;</div>
+                                    <div>
+                                        <h3>Web & Software Development</h3>
+                                        <p>Custom web applications, responsive websites, backend services, and database-driven platforms tailored to your requirements.</p>
+                                    </div>
+                                </div>
+                                <div class="service">
+                                    <div class="icon">🔗</div>
+                                    <div>
+                                        <h3>Network Administration</h3>
+                                            <p>Design, deploy, and manage LAN/WAN infrastructure, routing, switching, and secure wireless networks for reliable connectivity.</p>
+                                    </div>
+                                </div>
+                            </div>
+                    </section>
+
+                <!-- Skills -->
+                <section id="skills" class="card" style="margin-top:18px">
+                    <div class="section-title"><h2>Skills</h2><div class="muted">Core competency areas</div></div>
+
+                    <div class="skills-grid">
+                        <div class="skill-pill"><div><div class="skill-name">Programming</div><div class="skill-level">Java. Python · JavaScript</div></div><div>★ ★ ★ ★</div></div>
+                        <div class="skill-pill"><div><div class="skill-name">Web Frameworks</div><div class="skill-level">Node.js</div></div><div>★ ★ ★ ★</div></div>
+                        <div class="skill-pill"><div><div class="skill-name">Networking</div><div class="skill-level">Routing · Switching</div></div><div>★ ★ ★ ★</div></div>
+                        <div class="skill-pill"><div><div class="skill-name">Databases</div><div class="skill-level">PostgreSQL · MySQL</div></div><div>★ ★ ★ ★</div></div>
+                    </div>
+                </section>
+
+                <!-- About -->
+                <section id="about" class="card about" style="margin-top:18px">
+                    <div class="section-title"><h2>About</h2><div class="muted">Who I am</div></div>
+                    <p>I am a dedicated and results-driven professional with deep expertise in both software development and network administration. I deliver practical, secure, and efficient solutions that align with business objectives.</p>
+                    <p class="intro-more">My work combines modern development practices, reliable system management, and security-first thinking. I enjoy solving complex problems, automating repetitive tasks, and mentoring others to build stronger teams.</p>
+                    <p id="moreText" style="display:none">With experience across small businesses and institutional environments, I have implemented scalable web platforms, designed resilient network topologies, and led security improvements. I continuously learn and apply best practices to keep systems robust, maintainable, and cost-effective.</p>
+                    <button class="read-more" id="toggleRead" onclick="toggleRead()">Read more</button>
+                </section>
+            </div>
+
+            <!-- Right column / aside -->
+            <aside>
+                <div class="card">
+                <div class="section-title"><h2>Contact</h2><div class="muted">Let's work together</div></div>
+                <div class="contact">
+                    <div class="field"><label class="small">Email</label><div class="muted">nikolasiayubu@gmail.com</div></div>
+                    <div class="field"><label class="small">Phone</label><div class="muted">+255 65 973 425</div></div>
+                    <div class="field"><label class="small">Location</label><div class="muted">Dar es Salaam, Tanzania</div></div>
+                    <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" onclick="copyContact()">Copy Email</button><button class="btn primary" onclick="contactMe()">Send Message</button></div>
+                </div>
+                </div>
+
+                <img src="image.png" style="float:none;" alt="Coding Image" class="coding-pic"></td>
+            </aside>
+        </main>
+            <footer>
+            <p>Exploring the world of the internet.</p>
+            © <span id="year"></span> Nikolasi Ayubu — All rights reserved
+            </footer>
+        </div>
+   
+        <script>
+            // small utility functions
+            function scrollToSection(id) {
+            const el=document.getElementById(id);
+            if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+            }
+
+            // Read more toggle
+            function toggleRead(){
+            const more=document.getElementById('moreText');
+            const btn=document.getElementById('toggleRead');
+            if(!more || !btn) return;
+            if(more.style.display==='none'){
+                more.style.display='block';
+                btn.textContent='Show less';
+            } else {
+                more.style.display='none';
+                btn.textContent='Read more';
+            }
+            }
+
+            function copyContact(){
+            const email='yourname@example.com';
+            if(navigator && navigator.clipboard){
+                navigator.clipboard.writeText(email).then(()=>{
+                alert('Email copied to clipboard');
+                }).catch(()=>{alert('Unable to copy');});
+            } else {
+                alert('Clipboard not supported');
+            }
+            }
+
+            function contactMe(){
+            // redirect to mail or open mailto
+            const email='yourname@example.com';
+            window.location.href = 'mailto:'+email+'?subject=Inquiry%20from%20Website';
+            }
+            // set current year
+            document.getElementById('year').textContent = new Date().getFullYear();
+        </script>
+
+    </body>
+</html>
